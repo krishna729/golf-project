@@ -13,8 +13,11 @@ const app = express();
 
 // ── CORS ──────────────────────────────────────────────────────────────────────
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
-  credentials: true,
+  origin: [
+    "http://localhost:3000",
+    "https://golf-project-gcyj.vercel.app"
+  ],
+  credentials: true
 }));
 
 // ── Stripe webhook needs raw body — must come BEFORE express.json() ──────────
